@@ -445,13 +445,13 @@ pr-review() {
 
 
 
-sg() {
+st() {
     case "$1" in
         checkout)
             shift
 
             if [[ "$1" != "-b" || $# -ne 2 ]]; then
-                echo "Usage: sg branch -b <short-name>"
+                echo "Usage: st branch -b <short-name>"
                 return 1
             fi
 
@@ -469,7 +469,7 @@ sg() {
 
             # Validate description
             if [[ -z "${description//[[:space:]]/}" ]]; then
-                echo "❌ Branch description cannot be empty."
+                echo "❌ Branch title cannot be empty."
                 return 1
             fi
 
@@ -482,7 +482,7 @@ sg() {
             if [[ -z "$branch_type" ]]; then
                 echo "❌ No branch type selected."
                 return 1
-            fi
+            fi 
 
             # Get TDMS task ID
             echo ""
@@ -548,7 +548,7 @@ sg() {
             shift
 
             if [[ $# -ne 0 ]]; then
-                echo "Usage: sg commit"
+                echo "Usage: st commit"
                 return 1
             fi
 
@@ -659,7 +659,7 @@ sg() {
             ;;
 
         *)
-            echo "Usage: sg branch -b <description>"
+            echo "Usage: st checkout -b <description>"
             return 1
             ;;
     esac
