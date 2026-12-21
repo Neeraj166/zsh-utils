@@ -1,12 +1,15 @@
 
 # **GitHub PR Tools**
 
-This repository provides two helpful Git shell functions to simplify pull request workflows using the GitHub CLI:
+This repository provides Git shell functions for branch and commit workflows, plus pull request workflows using the GitHub CLI:
 
 * `pr-create` — Create a pull request to an upstream repository with optional dynamic fork selection.
 
 * `pr-review` — Review, approve, and optionally merge a pull request interactively.
-sdf
+
+* `sg branch -b <description>` — Create a task branch with an interactive branch type selection.
+
+* `sg commit` — Create a commit from staged changes with an interactive commit type selection.
 
 
 ## **📦 Prerequisites**
@@ -64,9 +67,9 @@ If a branch name ends with `-{taskId}` (for example, `testBranch-123`), the pull
 
 2. Determines the upstream repository (`upstream` remote or falls back to `origin`).
 
-3. If `-t` is passed, fetches the list of forks and lets you select the upstream repo via `fzf`.
+3. If `-t` is passed, fetches the list of forks and lets you search and select the upstream repo via `fzf`. Press `Esc` to use the default repository.
 
-4. Prompts you to select the base branch of the upstream to target.
+4. Prompts you to search and select the base branch of the upstream to target. The menu shows recent commits for each branch; press `Esc` to cancel.
 
 5. Pushes the current branch to your `origin`.
 
@@ -77,6 +80,42 @@ If a branch name ends with `-{taskId}` (for example, `testBranch-123`), the pull
 `pr-create -t`
 
 This will allow dynamic upstream selection before creating the PR.
+
+---
+
+## **✨ Function: `sg branch -b`**
+
+Creates and checks out a task branch named `<type>/<task-id>-<description>`.
+
+### **🔹 Usage**
+
+`sg checkout -b <description>`
+
+Choose `feature`, `bugfix`, or `hotfix` from the searchable `fzf` menu, then enter the TDMS task ID. The description is converted to lowercase and spaces or punctuation become hyphens.
+
+### **📌 Example**
+
+`sg branch -b Add login retry`
+
+After selecting `feature` and entering task ID `12345`, the command creates and checks out `feature/12345-add-login-retry`.
+
+---
+
+## **✨ Function: `sg commit`**
+
+Creates a commit from staged changes using the task ID in the current branch name.
+
+### **🔹 Usage**
+
+`sg commit`
+
+Choose a commit type (`feat`, `fix`, `refactor`, `test`, `docs`, or `chore`) from the searchable `fzf` menu, then enter a title and description. The command previews the generated message and asks for confirmation before committing.
+
+The current branch must follow `<type>/<task-id>-<description>`, and changes must already be staged with `git add`.
+
+### **📌 Example**
+
+On branch `feature/12345-add-login`, entering type `feat`, title `login`, and description `add retry handling` creates the message `12345:feat(login): add retry handling`.
 
 ---
 
@@ -106,6 +145,12 @@ Interactively reviews, approves, and optionally merges an open pull request.
 `pr-review`
 
 Select a PR, review its commits, approve it (if needed), and optionally merge it.
+
+---
+
+## **⌨️ Interactive selection tips**
+
+The `fzf` menus support typing to filter choices and using the arrow keys to move through results. Press `Enter` to select or `Esc` to cancel. The upstream repository menu uses the default repository when cancelled; cancelling the branch or PR menu stops that operation. The branch menu previews recent commits to help identify the right target.
 
 ---
 
